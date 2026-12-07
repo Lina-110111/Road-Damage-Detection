@@ -1,0 +1,39 @@
+# ===== 数据集与大文件（禁止提交普通 Git 仓库）=====
+# 原始数据集、解压图片与标签
+dataset/public/RDD2022/data/
+dataset/public/RDD2022/assets/
+dataset/public/RDD2022/.cache/
+
+# 模型权重（.pt / .pth / .onnx 等）
+*.pt
+*.pth
+*.onnx
+*.weights
+runs/
+output/processed/
+
+# 数据集横幅/演示资源（非样本，不入库）
+dataset/public/RDD2022/rdd2022_banner.jpg
+dataset/public/RDD2022/assets/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# IDE / 系统配置
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 临时文件与缓存
+*.tmp
+*.lock
+*.incomplete
+.cache/
+
+# 报告内的原始数据副本按需保留；大数据集只交说明、脚本、少量样例与下载说明
