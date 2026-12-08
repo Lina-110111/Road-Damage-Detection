@@ -36,22 +36,33 @@ YOLO 归一化格式，每行一个框：`class cx cy w h`
 - 标签合法性错误：0；孤儿标签：0；样本缺失标签：0
 - 详见 `dataset/public/RDD2022/audit_report.md`
 
-## 6. 第二阶段划分记录（划分完成后填写）
-- 划分比例（train/val/test）：＿＿＿＿；随机种子：20261207
-- train / val / test 图片数：＿＿＿＿（合计必须 = 27,395）
-- 各子集四类框数、空标注比例：见 `output/processed/split_stats.csv`
-- 去重记录：＿＿＿＿（若删除完全重复图片，写明删除张数与剩余总数）
-- 输出目录不携带 metadata.jsonl
+## 6. 第二阶段划分记录（已完成）
+- 划分比例：train/val/test = 8:1:1；随机种子：20261207；按样本整体随机划分，图片与标签同子集（防泄漏）
+- 样本总数 27,395，train+val+test = 21,916 + 2,739 + 2,740 = 27,395 ✅
+- 各子集统计（详见 `output/processed/split_stats.csv`）：
+
+| 子集 | 图片数 | 标注框 | 空标注 | D00 | D10 | D20 | D40 |
+|---|---|---|---|---|---|---|---|
+| train | 21,916 | 37,390 | 4,684 | 13,208 | 7,759 | 7,920 | 8,503 |
+| val | 2,739 | 4,700 | 556 | 1,605 | 966 | 1,048 | 1,081 |
+| test | 2,740 | 4,761 | 571 | 1,645 | 976 | 1,019 | 1,121 |
+| 合计 | 27,395 | 46,851 | 5,811 | 16,458 | 9,701 | 9,987 | 10,705 |
+
+- 空标注比例：train 21.37%、val 20.30%、test 20.84%（整体 21.21%），划分后分布基本一致。
+- 输出目录 `output/processed/`：`images/{train,val,test}`、`labels/{train,val,test}`、`splits/*.txt` 清单、`data.yaml`、`split_stats.csv`；**不含 metadata.jsonl**。
+- 标注抽查图：`output/stats/preview/{train,val,test}` 各 10 张，共 30 张。
+- 去重记录：本阶段未做重复图检测/删除（第一阶段禁止 pHash）；如后续去重，需另行写明删除张数与剩余总数。
+- 国家分布（按文件名前缀，划分前）：Japan 10,506、India 7,706、United States 4,805、China_Drone 2,401、China_MotorBike 1,977；各子集国家分布可由 `splits/*.txt` 复算。
 
 ## 7. 成员2 交付物清单（对齐分工表）
 - [x] 复核脚本 `scripts/audit_stage1.py`
-- [x] 复核报告 `audit_report.md`
-- [ ] 划分脚本 `scripts/split_dataset.py`
-- [ ] 正式 `data.yaml`
-- [ ] 统计表 `split_stats.csv`
-- [ ] 划分说明（本文件第 6 节）
-- [ ] 标注抽查可视化图 `output/stats/preview/`
-- [ ] 类别/国家/空标注统计
+- [x] 复核报告 `dataset/public/RDD2022/audit_report.md`
+- [x] 划分脚本 `scripts/split_dataset.py`
+- [x] 正式 `data.yaml`（`output/processed/data.yaml`）
+- [x] 统计表 `output/processed/split_stats.csv` 与 `output/stats/*_class_stats.csv`
+- [x] 划分说明（本文件第 6 节）
+- [x] 标注抽查可视化图 `output/stats/preview/`（30 张）
+- [x] 类别/国家/空标注统计（国家分布见第 6 节，可由 splits 清单复算）
 
 ## 8. 交接
 成员2 → 成员3：可训练数据集、data.yaml、统计表、划分说明、转换脚本、抽查结果。
