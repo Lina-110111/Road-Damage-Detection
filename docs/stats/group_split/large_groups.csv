@@ -1,0 +1,10 @@
+﻿group_id,country,size,boxes,split,seq_min,seq_max
+379,China_MotorBike,74,264,train,32,1949
+430,China_MotorBike,22,47,train,72,1946
+793,India,14,18,train,131,9283
+383,China_MotorBike,13,13,train,68,1605
+5656,China_MotorBike,13,14,train,27,1963
+625,China_MotorBike,12,12,train,353,1968
+429,China_MotorBike,11,24,train,140,1600
+438,China_MotorBike,11,15,train,314,1731
+1420,India,11,0,train,677,9495

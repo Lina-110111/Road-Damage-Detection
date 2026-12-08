@@ -1,0 +1,634 @@
+{
+  "phash_threshold": 6,
+  "use_adjacent": false,
+  "adj_gap": null,
+  "total_images": 27395,
+  "total_groups": 26109,
+  "multi_member_groups": 705,
+  "images_in_multi_groups": 1991,
+  "extra_images_if_one_per_group": 1286,
+  "max_group_size": 73,
+  "size_distribution": {
+    "1": 25404,
+    "2": 500,
+    "3": 93,
+    "4": 42,
+    "5": 25,
+    "6": 17,
+    "7": 12,
+    "8": 6,
+    "9": 1,
+    "10": 1,
+    "11": 2,
+    "12": 3,
+    "13": 1,
+    "22": 1,
+    "73": 1
+  },
+  "groups_cross_old_split": 372,
+  "groups_cross_country": 12,
+  "md5_label_conflict_groups": 1,
+  "largest_groups": [
+    {
+      "size": 73,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000036.jpg",
+        "test/shard_000/China_MotorBike_000160.jpg",
+        "test/shard_000/China_MotorBike_000627.jpg",
+        "test/shard_000/China_MotorBike_000775.jpg",
+        "test/shard_000/China_MotorBike_000956.jpg",
+        "test/shard_000/China_MotorBike_001127.jpg",
+        "test/shard_000/China_MotorBike_001169.jpg",
+        "train/shard_000/China_MotorBike_000032.jpg"
+      ]
+    },
+    {
+      "size": 22,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000433.jpg",
+        "test/shard_000/China_MotorBike_000987.jpg",
+        "test/shard_000/China_MotorBike_001244.jpg",
+        "test/shard_000/China_MotorBike_001818.jpg",
+        "train/shard_000/China_MotorBike_000072.jpg",
+        "train/shard_000/China_MotorBike_000185.jpg",
+        "train/shard_000/China_MotorBike_000247.jpg",
+        "train/shard_000/China_MotorBike_000327.jpg"
+      ]
+    },
+    {
+      "size": 13,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000075.jpg",
+        "test/shard_000/China_MotorBike_000404.jpg",
+        "train/shard_000/China_MotorBike_000068.jpg",
+        "train/shard_000/China_MotorBike_000547.jpg",
+        "train/shard_000/China_MotorBike_000588.jpg",
+        "train/shard_000/China_MotorBike_000694.jpg",
+        "train/shard_000/China_MotorBike_000774.jpg",
+        "train/shard_000/China_MotorBike_001010.jpg"
+      ]
+    },
+    {
+      "size": 12,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_001727.jpg",
+        "train/shard_000/China_MotorBike_000679.jpg",
+        "train/shard_000/China_MotorBike_001270.jpg",
+        "train/shard_000/China_MotorBike_001430.jpg",
+        "train/shard_000/China_MotorBike_001490.jpg",
+        "train/shard_000/China_MotorBike_001664.jpg",
+        "train/shard_000/China_MotorBike_001685.jpg",
+        "train/shard_000/China_MotorBike_001694.jpg"
+      ]
+    },
+    {
+      "size": 12,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_001287.jpg",
+        "test/shard_000/India_003696.jpg",
+        "test/shard_000/India_009205.jpg",
+        "train/shard_001/India_000131.jpg",
+        "train/shard_001/India_000579.jpg",
+        "train/shard_002/India_002487.jpg",
+        "train/shard_002/India_002551.jpg",
+        "train/shard_002/India_004338.jpg"
+      ]
+    },
+    {
+      "size": 12,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "train/shard_000/China_MotorBike_000211.jpg",
+        "train/shard_000/China_MotorBike_000638.jpg",
+        "train/shard_000/China_MotorBike_000729.jpg",
+        "train/shard_000/China_MotorBike_000743.jpg",
+        "train/shard_000/China_MotorBike_001080.jpg",
+        "train/shard_000/China_MotorBike_001320.jpg",
+        "train/shard_000/China_MotorBike_001502.jpg",
+        "train/shard_000/China_MotorBike_001547.jpg"
+      ]
+    },
+    {
+      "size": 11,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000429.jpg",
+        "train/shard_000/China_MotorBike_000480.jpg",
+        "train/shard_000/China_MotorBike_000570.jpg",
+        "train/shard_000/China_MotorBike_000738.jpg",
+        "train/shard_000/China_MotorBike_000806.jpg",
+        "train/shard_000/China_MotorBike_000846.jpg",
+        "train/shard_000/China_MotorBike_000947.jpg",
+        "train/shard_000/China_MotorBike_001560.jpg"
+      ]
+    },
+    {
+      "size": 11,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000477.jpg",
+        "test/shard_000/China_MotorBike_001177.jpg",
+        "train/shard_000/China_MotorBike_000837.jpg",
+        "train/shard_000/China_MotorBike_000898.jpg",
+        "train/shard_000/China_MotorBike_001078.jpg",
+        "train/shard_000/China_MotorBike_001354.jpg",
+        "train/shard_000/China_MotorBike_001728.jpg",
+        "train/shard_000/China_MotorBike_001731.jpg"
+      ]
+    },
+    {
+      "size": 10,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_006763.jpg",
+        "test/shard_000/India_008718.jpg",
+        "train/shard_001/India_000677.jpg",
+        "train/shard_002/India_004630.jpg",
+        "train/shard_002/India_006258.jpg",
+        "train/shard_002/India_007064.jpg",
+        "train/shard_003/India_008534.jpg",
+        "train/shard_003/India_008890.jpg"
+      ]
+    },
+    {
+      "size": 9,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_001550.jpg",
+        "train/shard_001/India_001680.jpg",
+        "train/shard_002/India_004456.jpg",
+        "train/shard_002/India_005857.jpg",
+        "train/shard_002/India_006362.jpg",
+        "train/shard_002/India_006672.jpg",
+        "train/shard_002/India_007204.jpg",
+        "train/shard_003/India_008826.jpg"
+      ]
+    },
+    {
+      "size": 8,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_000334.jpg",
+        "test/shard_000/China_Drone_000852.jpg",
+        "train/shard_000/China_Drone_000783.jpg",
+        "train/shard_000/China_Drone_001309.jpg",
+        "train/shard_000/China_Drone_001313.jpg",
+        "train/shard_000/China_Drone_001349.jpg",
+        "train/shard_000/China_Drone_001699.jpg",
+        "valid/shard_000/China_Drone_001397.jpg"
+      ]
+    },
+    {
+      "size": 8,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_001271.jpg",
+        "train/shard_000/China_Drone_000032.jpg",
+        "train/shard_000/China_Drone_000140.jpg",
+        "train/shard_000/China_Drone_000179.jpg",
+        "train/shard_000/China_Drone_001159.jpg",
+        "train/shard_000/China_Drone_001250.jpg",
+        "train/shard_000/China_Drone_001809.jpg",
+        "train/shard_000/China_Drone_002297.jpg"
+      ]
+    },
+    {
+      "size": 8,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_002189.jpg",
+        "train/shard_000/China_Drone_000057.jpg",
+        "train/shard_000/China_Drone_000062.jpg",
+        "train/shard_000/China_Drone_000237.jpg",
+        "train/shard_000/China_Drone_001773.jpg",
+        "train/shard_000/China_Drone_001990.jpg",
+        "train/shard_000/China_Drone_002080.jpg",
+        "valid/shard_000/China_Drone_002132.jpg"
+      ]
+    },
+    {
+      "size": 8,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000541.jpg",
+        "test/shard_000/China_MotorBike_001062.jpg",
+        "test/shard_000/China_MotorBike_001344.jpg",
+        "test/shard_000/China_MotorBike_001356.jpg",
+        "test/shard_000/China_MotorBike_001813.jpg",
+        "train/shard_000/China_MotorBike_000677.jpg",
+        "train/shard_000/China_MotorBike_001052.jpg",
+        "train/shard_001/China_MotorBike_001918.jpg"
+      ]
+    },
+    {
+      "size": 8,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "train/shard_000/China_Drone_000117.jpg",
+        "train/shard_000/China_Drone_000543.jpg",
+        "train/shard_000/China_Drone_001191.jpg",
+        "train/shard_000/China_Drone_001802.jpg",
+        "train/shard_000/China_Drone_001833.jpg",
+        "train/shard_000/China_Drone_001935.jpg",
+        "train/shard_000/China_Drone_002291.jpg",
+        "valid/shard_000/China_Drone_000586.jpg"
+      ]
+    },
+    {
+      "size": 8,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "train/shard_000/China_Drone_001125.jpg",
+        "train/shard_000/China_Drone_001201.jpg",
+        "train/shard_000/China_Drone_001489.jpg",
+        "train/shard_000/China_Drone_001502.jpg",
+        "train/shard_000/China_Drone_001637.jpg",
+        "train/shard_000/China_Drone_001721.jpg",
+        "train/shard_000/China_Drone_002267.jpg",
+        "valid/shard_000/China_Drone_002294.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_000911.jpg",
+        "train/shard_000/China_Drone_001094.jpg",
+        "train/shard_000/China_Drone_001244.jpg",
+        "train/shard_000/China_Drone_001683.jpg",
+        "train/shard_000/China_Drone_002233.jpg",
+        "train/shard_000/China_Drone_002329.jpg",
+        "valid/shard_000/China_Drone_001035.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_001246.jpg",
+        "train/shard_000/China_Drone_000082.jpg",
+        "train/shard_000/China_Drone_000317.jpg",
+        "train/shard_000/China_Drone_000945.jpg",
+        "train/shard_000/China_Drone_001058.jpg",
+        "train/shard_000/China_Drone_001129.jpg",
+        "train/shard_000/China_Drone_001832.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_001681.jpg",
+        "train/shard_000/China_Drone_000324.jpg",
+        "train/shard_000/China_Drone_000601.jpg",
+        "train/shard_000/China_Drone_001437.jpg",
+        "train/shard_000/China_Drone_001695.jpg",
+        "train/shard_000/China_Drone_001891.jpg",
+        "valid/shard_000/China_Drone_000844.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_001819.jpg",
+        "train/shard_000/China_Drone_000047.jpg",
+        "train/shard_000/China_Drone_000066.jpg",
+        "train/shard_000/China_Drone_001208.jpg",
+        "train/shard_000/China_Drone_001252.jpg",
+        "train/shard_000/China_Drone_001384.jpg",
+        "valid/shard_000/China_Drone_000144.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000048.jpg",
+        "train/shard_000/China_MotorBike_000212.jpg",
+        "train/shard_000/China_MotorBike_000310.jpg",
+        "train/shard_000/China_MotorBike_000414.jpg",
+        "train/shard_000/China_MotorBike_000849.jpg",
+        "train/shard_000/China_MotorBike_001264.jpg",
+        "train/shard_000/China_MotorBike_001638.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000201.jpg",
+        "test/shard_000/China_MotorBike_001398.jpg",
+        "train/shard_000/China_MotorBike_000012.jpg",
+        "train/shard_000/China_MotorBike_000811.jpg",
+        "train/shard_000/China_MotorBike_001243.jpg",
+        "valid/shard_000/China_MotorBike_000497.jpg",
+        "valid/shard_000/China_MotorBike_001442.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000809.jpg",
+        "test/shard_000/China_MotorBike_001214.jpg",
+        "test/shard_000/China_MotorBike_001425.jpg",
+        "train/shard_000/China_MotorBike_000520.jpg",
+        "train/shard_000/China_MotorBike_001280.jpg",
+        "train/shard_000/China_MotorBike_001806.jpg",
+        "valid/shard_000/China_MotorBike_000581.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000936.jpg",
+        "train/shard_000/China_MotorBike_000000.jpg",
+        "train/shard_000/China_MotorBike_000276.jpg",
+        "train/shard_000/China_MotorBike_000691.jpg",
+        "train/shard_000/China_MotorBike_001126.jpg",
+        "train/shard_000/China_MotorBike_001394.jpg",
+        "train/shard_000/China_MotorBike_001436.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000955.jpg",
+        "test/shard_000/China_MotorBike_001188.jpg",
+        "train/shard_000/China_MotorBike_000257.jpg",
+        "train/shard_000/China_MotorBike_000869.jpg",
+        "train/shard_000/China_MotorBike_001141.jpg",
+        "valid/shard_000/China_MotorBike_000536.jpg",
+        "valid/shard_000/China_MotorBike_001671.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_001378.jpg",
+        "train/shard_000/China_MotorBike_000700.jpg",
+        "train/shard_000/China_MotorBike_000935.jpg",
+        "train/shard_000/China_MotorBike_001145.jpg",
+        "train/shard_000/China_MotorBike_001186.jpg",
+        "train/shard_000/China_MotorBike_001359.jpg",
+        "train/shard_000/China_MotorBike_001624.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_001619.jpg",
+        "train/shard_000/China_MotorBike_000087.jpg",
+        "train/shard_000/China_MotorBike_001076.jpg",
+        "train/shard_000/China_MotorBike_001195.jpg",
+        "train/shard_000/China_MotorBike_001290.jpg",
+        "train/shard_000/China_MotorBike_001711.jpg",
+        "train/shard_000/China_MotorBike_001776.jpg"
+      ]
+    },
+    {
+      "size": 7,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "train/shard_000/China_MotorBike_000378.jpg",
+        "train/shard_000/China_MotorBike_000381.jpg",
+        "train/shard_000/China_MotorBike_000663.jpg",
+        "train/shard_000/China_MotorBike_001323.jpg",
+        "train/shard_000/China_MotorBike_001620.jpg",
+        "train/shard_000/China_MotorBike_001797.jpg",
+        "valid/shard_000/China_MotorBike_001252.jpg"
+      ]
+    },
+    {
+      "size": 6,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_000040.jpg",
+        "test/shard_000/China_Drone_001599.jpg",
+        "train/shard_000/China_Drone_000530.jpg",
+        "train/shard_000/China_Drone_000558.jpg",
+        "train/shard_000/China_Drone_000645.jpg",
+        "train/shard_000/China_Drone_001766.jpg"
+      ]
+    },
+    {
+      "size": 6,
+      "countries": [
+        "China_Drone"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/China_Drone_001829.jpg",
+        "train/shard_000/China_Drone_000814.jpg",
+        "train/shard_000/China_Drone_000935.jpg",
+        "train/shard_000/China_Drone_001119.jpg",
+        "train/shard_000/China_Drone_001595.jpg",
+        "train/shard_000/China_Drone_002316.jpg"
+      ]
+    }
+  ]
+}

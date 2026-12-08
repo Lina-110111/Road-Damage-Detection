@@ -11,8 +11,12 @@ dataset/public/RDD2022/.cache/
 *.weights
 runs/
 output/processed/
+# 旧随机 8:1:1 划分备份（本地保留，不入库）
+output/processed_random_811_backup/
 # 抽查可视化图与逐子集统计为本地大文件，不入库；统计表可按需另存到 docs
 output/stats/
+# 查重缓存(pHash/records)与抽样对比图为本地大文件，不入库；报告可归档 docs
+output/dedup/
 
 # 数据集横幅/演示资源（非样本，不入库）
 dataset/public/RDD2022/rdd2022_banner.jpg

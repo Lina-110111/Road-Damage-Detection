@@ -1,0 +1,2 @@
+﻿group_id,size,img_md5,label_canon_consistent,label_raw_consistent,n_box_values,members
+1,2,23703dadedec2953afe73a27266e5639,False,False,4;4,train/shard_008/United_States_001623.jpg|train/shard_008/United_States_003917.jpg
