@@ -30,6 +30,67 @@ pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
 
 有 NVIDIA GPU 的机器才需要 `download.pytorch.org/whl/cu121` 等 CUDA 专用源。
 
+## 换到 GPU 电脑怎么跑
+
+### 第一步：把这台机器上的东西拷过去
+
+需要拷两样，总共约 2.1 GB：
+
+| 内容 | 本机路径 | 说明 |
+|---|---|---|
+| 代码 | `D:\人工智能\Road-Damage-Detection` | 整个文件夹，含 `.git` 和 `scripts/` |
+| 数据 | `D:\人工智能\processed` | 整个文件夹，1.91 GB |
+
+用 U 盘或网盘直接复制即可（推荐打包成 zip 传输，避免小文件逐个拷贝变慢）：
+
+```powershell
+Compress-Archive -Path "D:\人工智能\processed" -DestinationPath "D:\rdd_data.zip"
+Compress-Archive -Path "D:\人工智能\Road-Damage-Detection" -DestinationPath "D:\rdd_code.zip"
+```
+
+### 第二步：在 GPU 电脑上一键装环境
+
+```powershell
+cd <代码所在目录>\Road-Damage-Detection
+
+# 默认走 pytorch 官方源；国内太慢就加 -UseMirror 走 SJTU 镜像
+powershell -ExecutionPolicy Bypass -File scripts\setup_gpu.ps1
+powershell -ExecutionPolicy Bypass -File scripts\setup_gpu.ps1 -UseMirror
+```
+
+脚本会自动做 5 件事：查 Python → 查 nvidia-smi → 装 CUDA 版 torch → 装 ultralytics → 跑 `check_env.py` 自检。
+
+### 第三步：自检
+
+```powershell
+python scripts\check_env.py --data <数据目录>\processed\data.yaml
+```
+
+输出里会告诉你：显卡型号、显存大小、**推荐的 batch 值**、数据集图片/标签数量是否匹配。全部 OK 再开训，避免白跑一晚。
+
+### 第四步：训练
+
+```powershell
+# 先冒烟测试（2 epoch，确认流程通）
+python scripts\smoke_test.py --data <数据目录>\processed\data.yaml
+
+# 正式训练，--device 0 表示第一块 GPU
+python scripts\train_yolov8.py --data <数据目录>\processed\data.yaml --epochs 100 --batch 16 --imgsz 640 --device 0 --patience 20 --name yolov8n_rdd2022_gpu
+```
+
+> `--batch` 按 `check_env.py` 的建议填：显存 <6GB 用 8，6~10GB 用 16，≥10GB 用 32。
+> 训练产物在 `runs/train/<run_name>/`，**把整个目录拷回本机**即可（不要提交 Git）。
+
+### 参考：不同显卡的耗时（yolov8n @640，21330 张训练图）
+
+| 硬件 | 单 epoch | 100 epoch |
+|---|---|---|
+| i5-13500H（纯 CPU） | 约 30 分钟 | 约 50 小时 |
+| GTX 1650 4GB | 约 4 分钟 | 约 7 小时 |
+| RTX 3060 笔记本 6GB | 约 2 分钟 | 约 3.5 小时 |
+| RTX 4060 笔记本 8GB | 约 1.5 分钟 | 约 2.5 小时 |
+| RTX 4090 | 约 45 秒 | 约 1.2 小时 |
+
 ## 训练
 
 ```powershell
