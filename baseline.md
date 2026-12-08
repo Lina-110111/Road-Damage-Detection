@@ -17,11 +17,18 @@
 
 ## 环境
 
+国内网络建议全程用阿里云镜像（pytorch 官方源直连速度可能只有几 kB/s）：
+
 ```powershell
-pip install -r requirements.txt
-# 如在无 GPU 机器，torch 先单独按 CPU 版装：
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+# 无 GPU 机器（Windows 上 PyPI 的 torch 本身就是 CPU 版，无需绕去 download.pytorch.org）
+pip install torch torchvision torchaudio -i https://mirrors.aliyun.com/pypi/simple/ --default-timeout 600
+pip install ultralytics -i https://mirrors.aliyun.com/pypi/simple/
+
+# 其余依赖
+pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
 ```
+
+有 NVIDIA GPU 的机器才需要 `download.pytorch.org/whl/cu121` 等 CUDA 专用源。
 
 ## 训练
 
