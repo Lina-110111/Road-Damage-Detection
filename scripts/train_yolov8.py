@@ -103,7 +103,7 @@ def main() -> int:
 
     # 自动生成 run 名
     run_name = args.name or f"yolov8n_rdd2022_{datetime.now():%Y%m%d_%H%M%S}"
-    project_path = Path(args.project)
+    project_path = Path(args.project).resolve()
     (project_path / run_name).mkdir(parents=True, exist_ok=True)
 
     # 导入 ultralytics（延迟导入，方便 --help 快速返回）
