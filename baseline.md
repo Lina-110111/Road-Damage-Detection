@@ -58,7 +58,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup_gpu.ps1
 powershell -ExecutionPolicy Bypass -File scripts\setup_gpu.ps1 -UseMirror
 ```
 
-脚本会自动做 5 件事：查 Python → 查 nvidia-smi → 装 CUDA 版 torch → 装 ultralytics → 跑 `check_env.py` 自检。
+脚本会自动做 5 件事：查 Python → 查 nvidia-smi → 装 CUDA 版 torch → 装 ultralytics → 跑 `check_env.py` 自检。CUDA 12.1 环境固定为 `torch 2.5.1+cu121`、`torchvision 0.20.1+cu121` 和 `torchaudio 2.5.1+cu121`，避免双索引误装 CPU 版。
 
 ### 第三步：自检
 
@@ -109,6 +109,16 @@ python scripts/train_yolov8.py --data D:/人工智能/processed/processed/data.y
 
 关键参数：`--model yolov8n.pt / yolov8s.pt / yolov8m.pt` 切换模型规模；`--device cpu / 0`；`--epochs / --batch / --imgsz / --patience / --optimizer / --lr0`。
 
+## 独立评估与错误分析
+
+训练完成后可直接评估保存的 `best.pt`，无需重新训练。以下命令会在该次运行的 `test/` 子目录保存测试指标、混淆矩阵、PR 曲线、检测效果图及漏检/误检案例：
+
+```powershell
+python scripts/evaluate_yolov8.py --weights runs/train/yolov8n_rdd2022/weights/best.pt --data D:/人工智能/processed/processed/data.yaml --split test --imgsz 640 --batch 16 --device 0 --output runs/train/yolov8n_rdd2022/test
+```
+
+mAP 使用 0.001 置信度和 0.7 NMS IoU；逐图错误分析默认使用 0.25 置信度，并以 0.5 IoU 对同类别的预测框和真实框进行最大基数一对一匹配。可通过 `--conf`、`--iou`、`--samples` 和 `--errors` 调整案例分析。`error_analysis.json` 记录所有案例，图片仅保存错误数量最多的前 N 个案例。
+
 ## 产物
 
 训练输出落在 `runs/train/<run_name>/`，包含：
@@ -117,10 +127,13 @@ python scripts/train_yolov8.py --data D:/人工智能/processed/processed/data.y
 - `results.csv`（每 epoch 指标）与自动曲线图（`results.png` / `loss_curve.png` 等）
 - `val_batch*_pred.jpg`（验证集预测可视化）
 - `train_config.json`（本次运行的完整配置快照）
-- `test_metrics.json`（训练结束后在 test 集上跑 best.pt 的结果：精确率 / 召回率 / mAP50 / mAP50-95 及 per-class AP）
+- `test/test_metrics.json`（test 集精确率 / 召回率 / mAP50 / mAP50-95、per-class AP、推理耗时及环境信息）
+- `test/confusion_matrix.png`、`test/BoxPR_curve.png` 等测试集图表（与训练时的验证集图表分开）
+- `test/prediction_samples/`（多类别、多目标检测效果图）
+- `test/error_analysis.json` 与 `test/error_cases/`（漏检 / 误检记录和可视化，绿色为漏检真实框，红色为误检预测框）
 
 ## 提交约定
 
 - 本分支 `feature/ai-baseline` 只放基线训练脚本与说明；**不提交任何权重、runs 目录**（已由 `.gitignore` 忽略）。
-- `requirements.txt`、`scripts/train_yolov8.py`、`scripts/smoke_test.py`、`baseline.md` 入库。
+- `requirements.txt`、`scripts/train_yolov8.py`、`scripts/smoke_test.py`、`scripts/evaluate_yolov8.py`、`baseline.md` 入库。
 - 数据目录（`processed/processed/{images,labels}`）始终只读，不在本分支镜像。

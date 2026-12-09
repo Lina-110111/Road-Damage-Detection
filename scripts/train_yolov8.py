@@ -108,6 +108,7 @@ def main() -> int:
 
     # 导入 ultralytics（延迟导入，方便 --help 快速返回）
     try:
+        import ultralytics
         from ultralytics import YOLO
     except ImportError:
         print("[ERROR] 未安装 ultralytics，请先 `pip install ultralytics`", file=sys.stderr)
@@ -118,33 +119,42 @@ def main() -> int:
     # 设备信息
     if args.device == "cpu":
         device_count = 0
+        gpu_names = []
         device_info = "CPU"
     else:
         device_count = torch.cuda.device_count()
-        device_info = f"CUDA x{device_count}" if device_count else "CUDA 请求但无可用卡"
+        gpu_names = [torch.cuda.get_device_name(i) for i in range(device_count)]
+        device_info = f"CUDA x{device_count} ({', '.join(gpu_names)})" if device_count else "CUDA 请求但无可用卡"
     print(f"[INFO] torch={torch.__version__}  device={args.device} ({device_info})")
 
     # 打印训练配置并落盘
     cfg = vars(args) | {
         "data_yaml": str(data_path),
+        "data_root": str(data_root),
         "run_name": run_name,
         "project_path": str(project_path),
         "torch_version": torch.__version__,
+        "ultralytics_version": ultralytics.__version__,
+        "cuda_version": torch.version.cuda,
         "cuda_available": torch.cuda.is_available(),
+        "gpu_names": gpu_names,
         "timestamp": datetime.now().isoformat(timespec="seconds"),
     }
     print("[CONFIG]")
     for k, v in cfg.items():
         print(f"  {k}: {v}")
-    (project_path / run_name / "train_config.json").write_text(
+    config_name = "resume_config.json" if args.resume else "train_config.json"
+    (project_path / run_name / config_name).write_text(
         json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
     # 加载模型
+    resume_checkpoint = None
     if args.resume:
         last_pt = project_path / run_name / "weights" / "last.pt"
         if last_pt.is_file():
             print(f"[INFO] 断点续训: {last_pt}")
+            resume_checkpoint = last_pt
             model = YOLO(str(last_pt))
         else:
             print(f"[WARN] --resume 但找不到 {last_pt}，将从头训练")
@@ -153,35 +163,44 @@ def main() -> int:
         print(f"[INFO] 加载预训练权重: {args.model}")
         model = YOLO(args.model)
 
-    # 训练
-    results = model.train(
-        data=str(data_path),
-        imgsz=args.imgsz,
-        epochs=args.epochs,
-        batch=args.batch,
-        device=args.device,
-        patience=args.patience,
-        project=str(project_path),
-        name=run_name,
-        workers=args.workers,
-        seed=args.seed,
-        optimizer=args.optimizer,
-        lr0=args.lr0,
-        # 其他常用默认项显式列出便于查阅
-        close_mosaic=10,       # 最后 10 epoch 关闭 mosaic
-        cos_lr=True,           # 余弦退火
-        augment=True,          # 训练时增强
-        val=True,              # 每 epoch 验证
-        save=True,             # 保存 checkpoint
-        plots=True,            # 自动绘制曲线
-    )
+    # 训练；续训时恢复 checkpoint 中的优化器、epoch 和原始参数
+    if resume_checkpoint is not None:
+        model.train(resume=True)
+    else:
+        model.train(
+            data=str(data_path),
+            imgsz=args.imgsz,
+            epochs=args.epochs,
+            batch=args.batch,
+            device=args.device,
+            patience=args.patience,
+            project=str(project_path),
+            name=run_name,
+            workers=args.workers,
+            seed=args.seed,
+            optimizer=args.optimizer,
+            lr0=args.lr0,
+            # 其他常用默认项显式列出便于查阅
+            close_mosaic=10,       # 最后 10 epoch 关闭 mosaic
+            cos_lr=True,           # 余弦退火
+            augment=True,          # 训练时增强
+            val=True,              # 每 epoch 验证
+            save=True,             # 保存 checkpoint
+            plots=True,            # 自动绘制曲线
+            exist_ok=True,         # 配置与权重必须落在同一个 run 目录
+        )
 
     # 在 test 集上评估
     print("\n[INFO] 训练完成，在 test 集上评估 best.pt ...")
     best_pt = project_path / run_name / "weights" / "best.pt"
     if best_pt.is_file():
         best_model = YOLO(str(best_pt))
-        test_metrics = best_model.val(data=str(data_path), split="test", device=args.device)
+        test_output = project_path / run_name / "test"
+        test_metrics = best_model.val(
+            data=str(data_path), split="test", device=args.device,
+            imgsz=args.imgsz, batch=args.batch, plots=True,
+            project=str(project_path / run_name), name="test", exist_ok=True,
+        )
         # 落盘 test 指标
         summary = {
             "run_name": run_name,
@@ -191,16 +210,21 @@ def main() -> int:
                 "metrics/mAP50(B)": float(test_metrics.box.map50),
                 "metrics/mAP50-95(B)": float(test_metrics.box.map),
                 "per_class": [
-                    {"class": name, "ap50": float(ap50), "ap": float(ap)}
-                    for name, ap50, ap in zip(
-                        test_metrics.names.values(),
+                    {
+                        "class_id": int(class_id),
+                        "class": test_metrics.names[int(class_id)],
+                        "ap50": float(ap50),
+                        "ap": float(ap),
+                    }
+                    for class_id, ap50, ap in zip(
+                        test_metrics.box.ap_class_index,
                         test_metrics.box.ap50,
                         test_metrics.box.ap,
                     )
                 ],
             },
         }
-        (project_path / run_name / "test_metrics.json").write_text(
+        (test_output / "test_metrics.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         print(json.dumps(summary, ensure_ascii=False, indent=2))

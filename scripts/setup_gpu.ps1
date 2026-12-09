@@ -39,13 +39,13 @@ Write-Ok "NVIDIA driver found"
 Write-Step "3/5 Install PyTorch ($CudaTag)"
 if ($UseMirror) {
     Write-Host "Source: SJTU mirror"
-    pip install torch torchvision torchaudio `
+    python -m pip install "torch==2.5.1+$CudaTag" "torchvision==0.20.1+$CudaTag" "torchaudio==2.5.1+$CudaTag" `
         --index-url https://mirror.sjtu.edu.cn/pytorch-wheels/$CudaTag/ `
         --extra-index-url https://mirrors.aliyun.com/pypi/simple/ `
         --default-timeout 600
 } else {
     Write-Host "Source: official pytorch index (switch to -UseMirror if too slow)"
-    pip install torch torchvision torchaudio `
+    python -m pip install "torch==2.5.1+$CudaTag" "torchvision==0.20.1+$CudaTag" "torchaudio==2.5.1+$CudaTag" `
         --index-url https://download.pytorch.org/whl/$CudaTag `
         --extra-index-url https://mirrors.aliyun.com/pypi/simple/ `
         --default-timeout 600
@@ -57,9 +57,9 @@ if ($LASTEXITCODE -ne 0) {
 Write-Ok "PyTorch installed"
 
 Write-Step "4/5 Install ultralytics and requirements"
-pip install ultralytics -i https://mirrors.aliyun.com/pypi/simple/
+python -m pip install ultralytics -i https://mirrors.aliyun.com/pypi/simple/
 if (Test-Path "requirements.txt") {
-    pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
+    python -m pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple/
 }
 if ($LASTEXITCODE -ne 0) {
     Write-Err "ultralytics install failed"
