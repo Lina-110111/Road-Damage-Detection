@@ -230,3 +230,13 @@ runs/
 *.tflite
 *.pb
 export/
+
+# optimization workspace
+.idea/
+weights/
+optimization/models/*.pt
+optimization/models/*.pth
+dataset/
+*.zip
+.cache/
+*.whl
