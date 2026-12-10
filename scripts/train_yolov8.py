@@ -8,6 +8,9 @@ YOLOv8 基线训练脚本（成员3 · feature/ai-baseline）
     python scripts/train_yolov8.py --data D:/人工智能/processed/processed/data.yaml --epochs 100 --batch 32 --imgsz 640 --patience 20 --device 0 --name yolov8n_rdd2022
 
 默认使用 yolov8n（nano），最快的基线；要更强的模型可改 --model 为 yolov8s / yolov8m。
+
+默认训练结束后不做 test 集评估，只使用验证集结果做模型选择；
+只有在最终确认模型后，才显式传入 --eval-test 在测试集上评估一次。
 """
 from __future__ import annotations
 
@@ -45,6 +48,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--resume", action="store_true",
                    help="从 last.pt 断点续训（需 --name 正确）")
+    p.add_argument("--eval-test", action="store_true",
+                   help="训练结束后在 test 集评估 best.pt；默认关闭，仅在最终确认模型后使用")
     p.add_argument("--optimizer", type=str, default="SGD",
                    help="SGD / Adam / AdamW")
     p.add_argument("--lr0", type=float, default=0.01,
@@ -190,8 +195,14 @@ def main() -> int:
             exist_ok=True,         # 配置与权重必须落在同一个 run 目录
         )
 
-    # 在 test 集上评估
-    print("\n[INFO] 训练完成，在 test 集上评估 best.pt ...")
+    # test 集评估：默认关闭，避免调参阶段反复使用测试集
+    if not args.eval_test:
+        print("\n[INFO] 训练完成；未指定 --eval-test，跳过 test 集评估")
+        print("[INFO] 模型选择请使用验证集结果：runs/train/<name>/results.csv")
+        print(f"\n[DONE] 产物目录: {project_path / run_name}")
+        return 0
+
+    print("\n[INFO] --eval-test 已启用，在 test 集上评估 best.pt ...")
     best_pt = project_path / run_name / "weights" / "best.pt"
     if best_pt.is_file():
         best_model = YOLO(str(best_pt))
