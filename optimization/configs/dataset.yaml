@@ -1,0 +1,11 @@
+# 优化实验数据配置（独立副本，不修改成员2 的原始 data.yaml）
+path: D:/study/AI/RoadDamageProject/dataset/public/processed
+train: images/train
+val: images/val
+test: images/test
+nc: 4
+names:
+  0: D00
+  1: D10
+  2: D20
+  3: D40

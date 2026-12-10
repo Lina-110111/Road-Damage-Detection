@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# YOLOv8 baseline training outputs (成员3 · feature/ai-baseline)
+runs/
+*.pt
+*.onnx
+*.engine
+*.tflite
+*.pb
+export/
+
+# optimization workspace
+.idea/
+weights/
+optimization/models/*.pt
+optimization/models/*.pth
+dataset/
+*.zip
+.cache/
+*.whl
