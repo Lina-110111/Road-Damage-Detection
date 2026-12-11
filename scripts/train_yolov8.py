@@ -50,6 +50,10 @@ def parse_args() -> argparse.Namespace:
                    help="从 last.pt 断点续训（需 --name 正确）")
     p.add_argument("--eval-test", action="store_true",
                    help="训练结束后在 test 集评估 best.pt；默认关闭，仅在最终确认模型后使用")
+    p.add_argument("--cls", type=float, default=0.5,
+                   help="分类损失权重，默认 0.5（与 Ultralytics 默认一致，保持不变则不改变基线行为）")
+    p.add_argument("--mosaic", type=float, default=1.0,
+                   help="Mosaic 增强概率，默认 1.0（与 Ultralytics 默认及基线一致）")
     p.add_argument("--optimizer", type=str, default="SGD",
                    help="SGD / Adam / AdamW")
     p.add_argument("--lr0", type=float, default=0.01,
@@ -185,6 +189,8 @@ def main() -> int:
             seed=args.seed,
             optimizer=args.optimizer,
             lr0=args.lr0,
+            cls=args.cls,
+            mosaic=args.mosaic,
             # 其他常用默认项显式列出便于查阅
             close_mosaic=10,       # 最后 10 epoch 关闭 mosaic
             cos_lr=True,           # 余弦退火
