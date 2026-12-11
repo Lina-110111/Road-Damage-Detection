@@ -69,6 +69,8 @@ def main() -> int:
     parser.add_argument("--data", type=str,
                         default=r"D:/人工智能/processed/processed/data.yaml")
     parser.add_argument("--device", type=str, default="cpu")
+    parser.add_argument("--eval-test", action="store_true",
+                        help="冒烟结束后额外在 40 张 test 子集上评估；默认关闭，仅用于流程验证")
     args = parser.parse_args()
 
     data_yaml = Path(args.data)
@@ -82,6 +84,7 @@ def main() -> int:
         return 2
 
     print(f"[INFO] 数据根目录: {src_root}")
+    print("[INFO] 冒烟测试只验证训练链路，不代表模型效果；默认不做 test 集评估")
     tmp_dir = Path(tempfile.mkdtemp(prefix="rdd_smoke_"))
     print(f"[INFO] 构建子集 -> {tmp_dir}")
     build_subset(src_root, tmp_dir)
@@ -113,6 +116,8 @@ def main() -> int:
         "--lr0", "0.01",
         "--project", str(REPO_ROOT / "runs" / "smoke"),
     ]
+    if args.eval_test:
+        sys.argv.append("--eval-test")
     code = train_main()
 
     if code == 0:
