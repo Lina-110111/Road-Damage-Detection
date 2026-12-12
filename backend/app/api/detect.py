@@ -9,7 +9,7 @@ from ..core import config
 from ..core.errors import AppError
 from ..db import repository
 from ..schemas.detection import DetectResponse
-from ..services import drawer, image_service
+from ..services import drawer, image_service, mock
 from ..services.detector import detector
 
 logger = logging.getLogger(__name__)
@@ -21,7 +21,11 @@ router = APIRouter(prefix="/api", tags=["检测"])
 async def detect_image(file: UploadFile = File(...)) -> DetectResponse:
     saved = await image_service.save_upload(file)
     try:
-        detections, inference_time_ms = detector.predict(saved.path)
+        use_mock = not detector.is_loaded and config.MOCK_DETECT
+        if use_mock:
+            detections, inference_time_ms = mock.predict(saved.path)
+        else:
+            detections, inference_time_ms = detector.predict(saved.path)
         detections = [
             {**detection, "bbox": _clamp_bbox(detection["bbox"], saved.width, saved.height)}
             for detection in detections
@@ -45,7 +49,11 @@ async def detect_image(file: UploadFile = File(...)) -> DetectResponse:
             detections=detections,
             counts=counts,
             inference_time_ms=inference_time_ms,
-            model_version=detector.model_version or config.MODEL_VERSION,
+            model_version=(
+                config.MOCK_MODEL_VERSION
+                if use_mock
+                else detector.model_version or config.MODEL_VERSION
+            ),
             created_at=datetime.now().astimezone().isoformat(timespec="seconds"),
         )
         return DetectResponse(**record)

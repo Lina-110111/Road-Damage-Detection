@@ -16,8 +16,25 @@ python -m uvicorn app.main:app --reload --port 8000
 - OpenAPI 描述：`http://127.0.0.1:8000/openapi.json`
 
 模型权重放在 `backend/weights/best.pt`（不提交 Git）。权重未交付时服务正常启动，
-但 `GET /api/health` 返回 `model_loaded=false`，检测接口返回 **503 MODEL_NOT_READY**，
-系统不会返回任何模拟检测结果。
+`GET /api/health` 返回 `model_loaded=false`。
+
+### 模拟检测模式（权重交付前的联调用）
+
+按项目分工文档要求，权重就绪前提供结构与真实接口一致的模拟检测响应。
+
+```bash
+# PowerShell
+$env:RD_MOCK_DETECT = "true"
+python -m uvicorn app.main:app --port 8000
+```
+
+- 默认**关闭**。开启且真实模型未加载时，`POST /api/detect/image` 返回示例检测结果
+- 模拟结果的 `model_version` 固定为 `"mock"`，`/api/health` 增加 `mock_mode=true`，便于识别
+- 示例结果包含 D00、D20、D40 三个类别，边界框按上传图片尺寸等比生成，
+  用于验证多类别展示、历史、统计与 PDF 全流程
+- 模拟数据只用于联调，**不代表真实模型输出，不得写入实验指标**
+- 未开启模拟模式且权重缺失时，检测接口返回 **503 MODEL_NOT_READY**
+- 真实权重加载成功后始终走真实推理，模拟模式自动失效
 
 ## 2. 静态资源
 
@@ -187,7 +204,7 @@ const url = URL.createObjectURL(res.data)
 
 1. 所有图片路径都是相对路径，必须拼接 `BASE_URL` 后再赋值给 `img src`。
 2. 前端先做 10MB 预校验并提示“图片不能超过 10MB”，后端仍会二次校验并返回 413。
-3. `model_loaded=false` 时禁用“开始检测”按钮，并提示模型尚未就绪，避免用户反复触发 503。
+3. `model_loaded=false` 且 `mock_mode=false` 时禁用“开始检测”按钮，并提示模型尚未就绪；`mock_mode=true` 时可正常联调，但页面需标注“模拟数据”。
 4. 历史详情与检测接口字段同名同结构，可复用同一个结果展示组件。
 5. 正式字段规范（组长已确认，后续不得自行修改）：
    `original_image_url`、`result_image_url`、`inference_time_ms`。

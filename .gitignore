@@ -234,3 +234,6 @@ backend/storage/*.db
 # 模型权重不入库，通过 U 盘或 OneDrive 交付
 backend/weights/*
 !backend/weights/.gitkeep
+
+# 接口测试素材中的超限文件体积过大，本地用 PowerShell 生成
+docs/apifox/fixtures/big.jpg

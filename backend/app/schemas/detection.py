@@ -44,6 +44,7 @@ class HealthResponse(BaseModel):
     model_loaded: bool
     model_version: str | None
     database: str
+    mock_mode: bool = False
 
 
 class DailyStat(BaseModel):

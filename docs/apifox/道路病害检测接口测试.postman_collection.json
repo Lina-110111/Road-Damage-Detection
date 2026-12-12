@@ -1,0 +1,720 @@
+{
+  "info": {
+    "name": "道路病害智能检测系统 - 接口测试",
+    "description": "A 组 13 条当前可运行；B 组需 backend/weights/best.pt 到位后运行。导入方式：Apifox → 导入 → Postman。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "record_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "A 基础与异常（当前可运行）",
+      "item": [
+        {
+          "name": "01 健康检查",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "200 + model_loaded 字段"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('包含 model_loaded', () => {",
+                  "  pm.expect(pm.response.json()).to.have.property('model_loaded');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 缺少 file 参数",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/detect/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "detect",
+                "image"
+              ]
+            },
+            "description": "422 VALIDATION_ERROR"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 422', () => {",
+                  "  pm.response.to.have.status(422);",
+                  "});",
+                  "pm.test('错误码 VALIDATION_ERROR', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 伪造图片内容",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/detect/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "detect",
+                "image"
+              ]
+            },
+            "description": "400 INVALID_IMAGE",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "c:\\Users\\wangmengyao\\OneDrive\\Desktop\\课程相关\\软件工程\\Road-Damage-Detection\\docs\\apifox\\fixtures\\fake.jpg"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 400', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('错误码 INVALID_IMAGE', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('INVALID_IMAGE');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 BMP 改名 .jpg",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/detect/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "detect",
+                "image"
+              ]
+            },
+            "description": "400 INVALID_FILE_FORMAT",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "c:\\Users\\wangmengyao\\OneDrive\\Desktop\\课程相关\\软件工程\\Road-Damage-Detection\\docs\\apifox\\fixtures\\bmp_named_jpg.jpg"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 400', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('错误码 INVALID_FILE_FORMAT', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('INVALID_FILE_FORMAT');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 超过 10MiB",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/detect/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "detect",
+                "image"
+              ]
+            },
+            "description": "413 FILE_TOO_LARGE",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "c:\\Users\\wangmengyao\\OneDrive\\Desktop\\课程相关\\软件工程\\Road-Damage-Detection\\docs\\apifox\\fixtures\\big.jpg"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 413', () => {",
+                  "  pm.response.to.have.status(413);",
+                  "});",
+                  "pm.test('错误码 FILE_TOO_LARGE', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('FILE_TOO_LARGE');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 空文件上传",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/detect/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "detect",
+                "image"
+              ]
+            },
+            "description": "400 EMPTY_FILE",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "c:\\Users\\wangmengyao\\OneDrive\\Desktop\\课程相关\\软件工程\\Road-Damage-Detection\\docs\\apifox\\fixtures\\empty.jpg"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 400', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('错误码 EMPTY_FILE', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('EMPTY_FILE');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 分页参数非法",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history?page=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "400 INVALID_QUERY_PARAM"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 400', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('错误码 INVALID_QUERY_PARAM', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('INVALID_QUERY_PARAM');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 类别代码非法",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history?class_code=D99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "class_code",
+                  "value": "D99"
+                }
+              ]
+            },
+            "description": "400 INVALID_QUERY_PARAM"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 400', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('错误码 INVALID_QUERY_PARAM', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('INVALID_QUERY_PARAM');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 日期区间倒置",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history?start_date=2026-12-09&end_date=2026-12-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2026-12-09"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2026-12-01"
+                }
+              ]
+            },
+            "description": "400 INVALID_DATE_RANGE"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 400', () => {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "pm.test('错误码 INVALID_DATE_RANGE', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('INVALID_DATE_RANGE');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 历史记录不存在",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history/not-exist-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history",
+                "not-exist-id"
+              ]
+            },
+            "description": "404 RECORD_NOT_FOUND"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 404', () => {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test('错误码 RECORD_NOT_FOUND', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('RECORD_NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 报告记录不存在",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/report/not-exist-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "report",
+                "not-exist-id"
+              ]
+            },
+            "description": "404 RECORD_NOT_FOUND"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 404', () => {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test('错误码 RECORD_NOT_FOUND', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('RECORD_NOT_FOUND');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 统计接口空库",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stats",
+                "summary"
+              ]
+            },
+            "description": "200 + 四类计数"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('四类计数齐全', () => {",
+                  "  const c = pm.response.json().class_counts;",
+                  "  pm.expect(Object.keys(c).sort()).to.eql(['D00','D10','D20','D40']);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13 模型未就绪上传",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/detect/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "detect",
+                "image"
+              ]
+            },
+            "description": "503 MODEL_NOT_READY",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "c:\\Users\\wangmengyao\\OneDrive\\Desktop\\课程相关\\软件工程\\Road-Damage-Detection\\docs\\apifox\\fixtures\\valid.jpg"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('状态码 503', () => {",
+                  "  pm.response.to.have.status(503);",
+                  "});",
+                  "pm.test('错误码 MODEL_NOT_READY', () => {",
+                  "  pm.expect(pm.response.json().code).to.eql('MODEL_NOT_READY');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B 真实模型用例（权重到位后）",
+      "item": [
+        {
+          "name": "B1 上传真实图片检测",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/detect/image",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "detect",
+                "image"
+              ]
+            },
+            "description": "权重到位后运行，保存 record_id",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "c:\\Users\\wangmengyao\\OneDrive\\Desktop\\课程相关\\软件工程\\Road-Damage-Detection\\docs\\apifox\\fixtures\\valid.jpg"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "const d = pm.response.json();",
+                  "pm.collectionVariables.set('record_id', d.record_id);",
+                  "pm.test('字段齐全', () => {",
+                  "  ['original_image_url','result_image_url','inference_time_ms','detections','counts']",
+                  "    .forEach(k => pm.expect(d).to.have.property(k));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B2 查询检测详情",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history/{{record_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history",
+                "{{record_id}}"
+              ]
+            },
+            "description": "依赖 B1 写入的 record_id"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B3 历史列表包含新记录",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history"
+              ]
+            },
+            "description": "分页查询"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('total >= 1', () => pm.expect(pm.response.json().total).to.be.at.least(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B4 统计计数变化",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/stats/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "stats",
+                "summary"
+              ]
+            },
+            "description": "total_records 应大于 0"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.test('有记录', () => pm.expect(pm.response.json().total_records).to.be.at.least(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B5 下载 PDF 报告",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/report/{{record_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "report",
+                "{{record_id}}"
+              ]
+            },
+            "description": "响应为 application/pdf"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

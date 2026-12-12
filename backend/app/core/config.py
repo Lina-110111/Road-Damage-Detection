@@ -41,6 +41,11 @@ MODEL_IMGSZ = int(os.getenv("RD_MODEL_IMGSZ", "640"))
 CONF_THRESHOLD = float(os.getenv("RD_CONF_THRESHOLD", "0.25"))
 IOU_THRESHOLD = float(os.getenv("RD_IOU_THRESHOLD", "0.45"))
 
+# 模拟检测开关：仅用于权重交付前的前后端联调，默认关闭。
+# 开启后返回结构一致、明确标注 model_version="mock" 的示例结果，不代表真实模型输出。
+MOCK_DETECT = os.getenv("RD_MOCK_DETECT", "false").strip().lower() in {"1", "true", "yes", "on"}
+MOCK_MODEL_VERSION = "mock"
+
 # 分页
 PAGE_SIZE_DEFAULT = 20
 PAGE_SIZE_MAX = 100

@@ -1,6 +1,7 @@
 """系统状态接口。"""
 from fastapi import APIRouter
 
+from ..core import config
 from ..core.errors import AppError
 from ..db.database import check_database
 from ..schemas.detection import HealthResponse
@@ -18,4 +19,5 @@ def health() -> HealthResponse:
         model_loaded=detector.is_loaded,
         model_version=detector.model_version,
         database="ok",
+        mock_mode=config.MOCK_DETECT and not detector.is_loaded,
     )

@@ -1,0 +1,232 @@
+{
+  "info": {
+    "_postman_id": "rd-auto-positive-0001",
+    "name": "道路病害检测-自动化回归（正向）",
+    "description": "仅包含返回 2xx 的正向用例，用于 Apifox 自动化测试，报告应全部通过。\n\n当前包含：01 健康检查、02 统计接口。\n模型权重 best.pt 交付后，再补充真实检测链路用例。\n\n异常场景（400/413/404/503）见另一份集合《道路病害智能检测系统-接口测试》，由 pytest 自动化覆盖（backend/tests/test_api.py，15 passed）。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        },
+        "description": "服务与数据库正常，模型未加载时 model_loaded=false"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test('包含 model_loaded 字段', function () {",
+              "    var body = JSON.parse(pm.response.text());",
+              "    pm.expect(body).to.have.property('model_loaded');",
+              "});",
+              "pm.test('数据库状态正常', function () {",
+              "    var body = JSON.parse(pm.response.text());",
+              "    pm.expect(body.database).to.eql('ok');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "02 统计接口",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/stats/summary",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "stats", "summary"]
+        },
+        "description": "返回四类病害计数、总记录数与每日趋势"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test('包含四类病害计数', function () {",
+              "    var body = JSON.parse(pm.response.text());",
+              "    var keys = Object.keys(body.class_counts).sort();",
+              "    pm.expect(keys).to.eql(['D00', 'D10', 'D20', 'D40']);",
+              "});",
+              "pm.test('包含汇总与趋势字段', function () {",
+              "    var body = JSON.parse(pm.response.text());",
+              "    pm.expect(body).to.have.property('total_records');",
+              "    pm.expect(body).to.have.property('total_detections');",
+              "    pm.expect(body).to.have.property('daily');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "03 图片检测（模拟模式）",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "c:\\Users\\wangmengyao\\OneDrive\\Desktop\\课程相关\\软件工程\\Road-Damage-Detection\\docs\\apifox\\fixtures\\valid.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/detect/image",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "detect", "image"]
+        },
+        "description": "需以 RD_MOCK_DETECT=true 启动服务；权重到位后走真实推理。返回 record_id 供后续用例使用"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test('正式字段齐全', function () {",
+              "    var body = JSON.parse(pm.response.text());",
+              "    ['record_id','original_image_url','result_image_url','detections','counts','inference_time_ms','created_at','model_version'].forEach(function (k) {",
+              "        pm.expect(body).to.have.property(k);",
+              "    });",
+              "});",
+              "pm.collectionVariables.set('record_id', JSON.parse(pm.response.text()).record_id);"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "04 检测详情",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/history/{{record_id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "history", "{{record_id}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test('记录 ID 与检测一致', function () {",
+              "    var body = JSON.parse(pm.response.text());",
+              "    pm.expect(body.record_id).to.eql(pm.collectionVariables.get('record_id'));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "05 历史列表",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/history?page=1&page_size=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "history"],
+          "query": [
+            {"key": "page", "value": "1"},
+            {"key": "page_size", "value": "20"}
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test('返回分页结构', function () {",
+              "    var body = JSON.parse(pm.response.text());",
+              "    ['total','page','page_size','items'].forEach(function (k) {",
+              "        pm.expect(body).to.have.property(k);",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "06 PDF 报告下载",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/report/{{record_id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "report", "{{record_id}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('状态码 200', function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test('返回 PDF 文件', function () {",
+              "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "record_id",
+      "value": ""
+    }
+  ]
+}
