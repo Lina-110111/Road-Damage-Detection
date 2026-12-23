@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="asphalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9096a1"/>
+      <stop offset="50%" stop-color="#7a808a"/>
+      <stop offset="100%" stop-color="#626873"/>
+    </linearGradient>
+    <linearGradient id="hole" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b2f36"/>
+      <stop offset="70%" stop-color="#4a4f58"/>
+      <stop offset="100%" stop-color="#6b7078"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.22"/>
+      </feComponentTransfer>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#asphalt)"/>
+  <rect width="800" height="600" fill="#8f959f" filter="url(#grain)" opacity="0.55"/>
+  <ellipse cx="140" cy="150" rx="190" ry="110" fill="#ffffff" opacity="0.05"/>
+  <ellipse cx="660" cy="520" rx="220" ry="140" fill="#000000" opacity="0.06"/>
+
+  <g stroke="#f4f6fa" stroke-linecap="round">
+    <line x1="52" y1="0" x2="52" y2="600" stroke-width="9" opacity="0.6"/>
+    <line x1="748" y1="0" x2="748" y2="600" stroke-width="9" opacity="0.6"/>
+    <line x1="400" y1="0" x2="400" y2="600" stroke-width="8" opacity="0.5" stroke-dasharray="46 40"/>
+  </g>
+
+  <g fill="none" stroke="#33383f" stroke-linecap="round">
+    <path d="M206 108 C214 170 196 214 212 268 C228 322 208 366 226 420 C240 462 232 492 246 512" stroke-width="4" opacity="0.85"/>
+    <path d="M214 150 C204 176 222 190 210 214" stroke-width="2" opacity="0.55"/>
+    <path d="M348 234 C394 226 442 240 486 230 C536 218 588 232 638 220" stroke-width="4" opacity="0.85"/>
+    <path d="M420 228 C438 244 470 246 492 236" stroke-width="2" opacity="0.5"/>
+    <path d="M188 384 L346 372 M182 420 L352 404 M196 456 L344 438 M204 494 L338 476" stroke-width="3" opacity="0.72"/>
+    <path d="M214 366 L238 470 M266 362 L284 466 M312 366 L322 458 M196 404 L336 392 M200 444 L340 428" stroke-width="2.5" opacity="0.6"/>
+  </g>
+
+  <ellipse cx="580" cy="450" rx="62" ry="46" fill="url(#hole)"/>
+  <ellipse cx="580" cy="446" rx="54" ry="38" fill="none" stroke="#23262c" stroke-width="3" opacity="0.7"/>
+  <ellipse cx="566" cy="434" rx="18" ry="11" fill="#a6abb3" opacity="0.35"/>
+  <path d="M520 420 C540 404 566 402 592 408" fill="none" stroke="#6f757e" stroke-width="3" opacity="0.7"/>
+
+  <g opacity="0.35" fill="#2f333a">
+    <circle cx="96" cy="330" r="2.2"/>
+    <circle cx="120" cy="470" r="1.6"/>
+    <circle cx="688" cy="150" r="2"/>
+    <circle cx="712" cy="288" r="1.5"/>
+    <circle cx="330" cy="90" r="1.8"/>
+    <circle cx="470" cy="530" r="2.1"/>
+    <circle cx="600" cy="90" r="1.4"/>
+  </g>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="600">
+    <g>
+      <rect x="150" y="120" width="150" height="360" fill="none" stroke="#3b82f6" stroke-width="5"/>
+      <rect x="150" y="90" width="188" height="26" fill="#3b82f6" rx="4"/>
+      <text x="160" y="109" fill="#ffffff">D00 纵向裂缝 91%</text>
+    </g>
+    <g>
+      <rect x="340" y="200" width="300" height="58" fill="none" stroke="#10b981" stroke-width="5"/>
+      <rect x="340" y="170" width="188" height="26" fill="#10b981" rx="4"/>
+      <text x="350" y="189" fill="#ffffff">D10 横向裂缝 87%</text>
+    </g>
+    <g>
+      <rect x="180" y="380" width="200" height="160" fill="none" stroke="#f59e0b" stroke-width="5"/>
+      <rect x="180" y="350" width="152" height="26" fill="#f59e0b" rx="4"/>
+      <text x="190" y="369" fill="#ffffff">D20 龟裂 81%</text>
+    </g>
+    <g>
+      <rect x="520" y="400" width="120" height="100" fill="none" stroke="#ef4444" stroke-width="5"/>
+      <rect x="520" y="370" width="152" height="26" fill="#ef4444" rx="4"/>
+      <text x="530" y="389" fill="#ffffff">D40 坑槽 93%</text>
+    </g>
+  </g>
+</svg>

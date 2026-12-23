@@ -1,0 +1,45 @@
+# E5：降低 Mosaic 增强强度
+# 目的：验证 mosaic 1.0 -> 0.5 是否改善 D20（龟裂）检测效果
+# 说明：本文件是实验参数快照，训练脚本不会自动读取；实际以命令行 + model.train() 传参为准。
+name: e5_mosaic05
+purpose: 验证降低 Mosaic 强度是否改善 D20 龟裂检测
+init_model: yolov8n.pt
+data: optimization/configs/dataset.yaml
+
+epochs: 100
+imgsz: 640
+batch: 16
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+patience: 20
+seed: 42
+device: 0
+workers: 4
+
+cos_lr: true
+close_mosaic: 10
+amp: true
+deterministic: true
+
+# 增强参数：仅 mosaic 与 Baseline 不同
+mosaic: 0.5
+mixup: 0.0
+scale: 0.5
+fliplr: 0.5
+
+metrics:
+  - precision
+  - recall
+  - mAP50
+  - mAP50-95
+  - per_class_AP50
+  - per_class_AP50-95
+
+baseline: Baseline (yolov8n.pt, 640, 100 epochs, mosaic=1.0)
+unique_variable: mosaic 1.0 -> 0.5
+output_dir: runs/train/e5_mosaic05
+test_eval: false
