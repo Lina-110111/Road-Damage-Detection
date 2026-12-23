@@ -1,0 +1,13 @@
+{
+  "max_dist": 8,
+  "candidate_pairs": 4334,
+  "distance_histogram": {
+    "0": 63,
+    "2": 292,
+    "4": 479,
+    "6": 1010,
+    "8": 2490
+  },
+  "oversized_buckets": [],
+  "oversized_bucket_count": 0
+}

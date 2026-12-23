@@ -264,3 +264,50 @@ backend/weights/*
 
 # 接口测试素材中的超限文件体积过大，本地用 PowerShell 生成
 docs/apifox/fixtures/big.jpg
+
+# ===== 项目自定义：数据/模型大文件不入库 =====
+# ===== 数据集与大文件（禁止提交普通 Git 仓库）=====
+# 原始数据集、解压图片与标签
+dataset/public/RDD2022/data/
+dataset/public/RDD2022/assets/
+dataset/public/RDD2022/.cache/
+
+# 模型权重（.pt / .pth / .onnx 等）
+*.pt
+*.pth
+*.onnx
+*.weights
+runs/
+output/processed/
+# 旧随机 8:1:1 划分备份（本地保留，不入库）
+output/processed_random_811_backup/
+# 抽查可视化图与逐子集统计为本地大文件，不入库；统计表可按需另存到 docs
+output/stats/
+# 查重缓存(pHash/records)与抽样对比图为本地大文件，不入库；报告可归档 docs
+output/dedup/
+
+# 数据集横幅/演示资源（非样本，不入库）
+dataset/public/RDD2022/rdd2022_banner.jpg
+dataset/public/RDD2022/assets/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# IDE / 系统配置
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 临时文件与缓存
+*.tmp
+*.lock
+*.incomplete
+.cache/
+
+# 报告内的原始数据副本按需保留；大数据集只交说明、脚本、少量样例与下载说明

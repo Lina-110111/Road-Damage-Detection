@@ -1,0 +1,15 @@
+# 数据集配置（模板，复核通过后由 split_dataset.py 生成正式版本）
+# 四分类：D00 纵向裂缝 / D10 横向裂缝 / D20 龟裂 / D40 坑槽
+
+path: D:/study/AI/RoadDamageProject/output/processed   # 数据集根目录（相对/绝对均可）
+train: images/train
+val: images/val
+test: images/test
+
+nc: 4
+
+names:
+  0: D00
+  1: D10
+  2: D20
+  3: D40

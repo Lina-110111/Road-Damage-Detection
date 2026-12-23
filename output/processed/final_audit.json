@@ -1,0 +1,489 @@
+{
+  "results": [
+    {
+      "id": "1",
+      "name": "三集合无相同图片(MD5)",
+      "status": "PASS",
+      "detail": "跨集合MD5组 0"
+    },
+    {
+      "id": "2",
+      "name": "MD5重复按规则处理",
+      "status": "PASS",
+      "detail": "重复组 1 个，其中冲突整体排除 1 个，异常 0 个"
+    },
+    {
+      "id": "3",
+      "name": "pHash<=6同国家组与人工合并边不跨集合",
+      "status": "PASS",
+      "detail": "pHash跨集边 0，人工合并 5 条，人工边跨集 0"
+    },
+    {
+      "id": "4",
+      "name": "同一分组未被拆分且三方一致",
+      "status": "PASS",
+      "detail": "拆分违规 0，groups字段异常 0，splits展开不一致集合 []"
+    },
+    {
+      "id": "5",
+      "name": "三集合均含D00/D10/D20/D40",
+      "status": "PASS",
+      "detail": "全部齐全"
+    },
+    {
+      "id": "6",
+      "name": "val/test每类标注框>=100",
+      "status": "PASS",
+      "detail": "均>=100（最低 val D10=814 / test D10=806）"
+    },
+    {
+      "id": "7",
+      "name": "两张冲突标签图已排除且原始图签保留",
+      "status": "PASS",
+      "detail": "已排除=True，原始图存在=True，原始标签存在=True"
+    },
+    {
+      "id": "8",
+      "name": "processed图签逐文件匹配且标签合法",
+      "status": "PASS",
+      "detail": "图片 27393、标签 27393；缺标签 0、缺图片 0、非法行 0"
+    },
+    {
+      "id": "9",
+      "name": "data.yaml路径/类别正确",
+      "status": "PASS",
+      "detail": "path=D:\\study\\AI\\RoadDamageProject\\output\\processed，nc=4，names含D00-D40"
+    },
+    {
+      "id": "10",
+      "name": "splits.json与processed磁盘双向一致",
+      "status": "PASS",
+      "detail": "JSON 27393 / 磁盘 27393；JSON有磁盘无 0，磁盘有JSON无 0"
+    },
+    {
+      "id": "11",
+      "name": "README含来源/规则/种子/运行方法",
+      "status": "PASS",
+      "detail": "命中关键词 ['数据来源', '划分', '种子', '运行', '8:1:1', 'pHash', '冲突']"
+    }
+  ],
+  "stats": {
+    "seed": 20261207,
+    "ratio": {
+      "train": 0.8,
+      "val": 0.1,
+      "test": 0.1
+    },
+    "total_used": 27393,
+    "excluded_count": 2,
+    "split_stats": {
+      "train": {
+        "images": 21330,
+        "boxes": 36086,
+        "classes": [
+          12251,
+          8079,
+          7824,
+          7932
+        ],
+        "empty": 4645
+      },
+      "val": {
+        "images": 3036,
+        "boxes": 5386,
+        "classes": [
+          2100,
+          814,
+          1078,
+          1394
+        ],
+        "empty": 584
+      },
+      "test": {
+        "images": 3027,
+        "boxes": 5371,
+        "classes": [
+          2101,
+          806,
+          1085,
+          1379
+        ],
+        "empty": 582
+      }
+    },
+    "country_split": {
+      "China_Drone": {
+        "train": 1853,
+        "val": 276,
+        "test": 272
+      },
+      "China_MotorBike": {
+        "val": 234,
+        "train": 1504,
+        "test": 239
+      },
+      "India": {
+        "train": 6036,
+        "val": 838,
+        "test": 832
+      },
+      "Japan": {
+        "test": 1109,
+        "train": 8288,
+        "val": 1109
+      },
+      "United_States": {
+        "val": 579,
+        "train": 3649,
+        "test": 575
+      }
+    },
+    "n_groups": 26115,
+    "multi_member_groups": 696,
+    "images_in_multi_groups": 1974,
+    "max_group_size": 74,
+    "large_groups": [
+      {
+        "group_id": 379,
+        "country": "China_MotorBike",
+        "size": 74,
+        "n_boxes": 264,
+        "split": "train",
+        "seq_range": [
+          32,
+          1949
+        ],
+        "sample": [
+          "test/shard_000/China_MotorBike_000036.jpg",
+          "test/shard_000/China_MotorBike_000160.jpg",
+          "test/shard_000/China_MotorBike_000627.jpg",
+          "test/shard_000/China_MotorBike_000775.jpg",
+          "test/shard_000/China_MotorBike_000956.jpg",
+          "test/shard_000/China_MotorBike_001127.jpg"
+        ]
+      },
+      {
+        "group_id": 430,
+        "country": "China_MotorBike",
+        "size": 22,
+        "n_boxes": 47,
+        "split": "train",
+        "seq_range": [
+          72,
+          1946
+        ],
+        "sample": [
+          "test/shard_000/China_MotorBike_000433.jpg",
+          "test/shard_000/China_MotorBike_000987.jpg",
+          "test/shard_000/China_MotorBike_001244.jpg",
+          "test/shard_000/China_MotorBike_001818.jpg",
+          "train/shard_000/China_MotorBike_000072.jpg",
+          "train/shard_000/China_MotorBike_000185.jpg"
+        ]
+      },
+      {
+        "group_id": 793,
+        "country": "India",
+        "size": 14,
+        "n_boxes": 18,
+        "split": "train",
+        "seq_range": [
+          131,
+          9283
+        ],
+        "sample": [
+          "test/shard_000/India_001287.jpg",
+          "test/shard_000/India_003696.jpg",
+          "test/shard_000/India_009205.jpg",
+          "train/shard_001/India_000131.jpg",
+          "train/shard_001/India_000579.jpg",
+          "train/shard_002/India_002487.jpg"
+        ]
+      },
+      {
+        "group_id": 383,
+        "country": "China_MotorBike",
+        "size": 13,
+        "n_boxes": 13,
+        "split": "train",
+        "seq_range": [
+          68,
+          1605
+        ],
+        "sample": [
+          "test/shard_000/China_MotorBike_000075.jpg",
+          "test/shard_000/China_MotorBike_000404.jpg",
+          "train/shard_000/China_MotorBike_000068.jpg",
+          "train/shard_000/China_MotorBike_000547.jpg",
+          "train/shard_000/China_MotorBike_000588.jpg",
+          "train/shard_000/China_MotorBike_000694.jpg"
+        ]
+      },
+      {
+        "group_id": 5656,
+        "country": "China_MotorBike",
+        "size": 13,
+        "n_boxes": 14,
+        "split": "train",
+        "seq_range": [
+          27,
+          1963
+        ],
+        "sample": [
+          "train/shard_000/China_MotorBike_000027.jpg",
+          "train/shard_000/China_MotorBike_000211.jpg",
+          "train/shard_000/China_MotorBike_000638.jpg",
+          "train/shard_000/China_MotorBike_000729.jpg",
+          "train/shard_000/China_MotorBike_000743.jpg",
+          "train/shard_000/China_MotorBike_001080.jpg"
+        ]
+      },
+      {
+        "group_id": 625,
+        "country": "China_MotorBike",
+        "size": 12,
+        "n_boxes": 12,
+        "split": "train",
+        "seq_range": [
+          353,
+          1968
+        ],
+        "sample": [
+          "test/shard_000/China_MotorBike_001727.jpg",
+          "train/shard_000/China_MotorBike_000679.jpg",
+          "train/shard_000/China_MotorBike_001270.jpg",
+          "train/shard_000/China_MotorBike_001430.jpg",
+          "train/shard_000/China_MotorBike_001490.jpg",
+          "train/shard_000/China_MotorBike_001664.jpg"
+        ]
+      },
+      {
+        "group_id": 429,
+        "country": "China_MotorBike",
+        "size": 11,
+        "n_boxes": 24,
+        "split": "train",
+        "seq_range": [
+          140,
+          1600
+        ],
+        "sample": [
+          "test/shard_000/China_MotorBike_000429.jpg",
+          "train/shard_000/China_MotorBike_000480.jpg",
+          "train/shard_000/China_MotorBike_000570.jpg",
+          "train/shard_000/China_MotorBike_000738.jpg",
+          "train/shard_000/China_MotorBike_000806.jpg",
+          "train/shard_000/China_MotorBike_000846.jpg"
+        ]
+      },
+      {
+        "group_id": 438,
+        "country": "China_MotorBike",
+        "size": 11,
+        "n_boxes": 15,
+        "split": "train",
+        "seq_range": [
+          314,
+          1731
+        ],
+        "sample": [
+          "test/shard_000/China_MotorBike_000477.jpg",
+          "test/shard_000/China_MotorBike_001177.jpg",
+          "train/shard_000/China_MotorBike_000837.jpg",
+          "train/shard_000/China_MotorBike_000898.jpg",
+          "train/shard_000/China_MotorBike_001078.jpg",
+          "train/shard_000/China_MotorBike_001354.jpg"
+        ]
+      },
+      {
+        "group_id": 1420,
+        "country": "India",
+        "size": 11,
+        "n_boxes": 0,
+        "split": "train",
+        "seq_range": [
+          677,
+          9495
+        ],
+        "sample": [
+          "test/shard_000/India_006763.jpg",
+          "test/shard_000/India_008718.jpg",
+          "train/shard_001/India_000677.jpg",
+          "train/shard_001/India_001593.jpg",
+          "train/shard_002/India_004630.jpg",
+          "train/shard_002/India_006258.jpg"
+        ]
+      }
+    ],
+    "manual_merges": [
+      {
+        "candidate": "test/shard_000/China_MotorBike_001527.jpg",
+        "anchor": "train/shard_000/China_MotorBike_000598.jpg",
+        "distance": 8,
+        "country": "China_MotorBike",
+        "assigned_split": "test",
+        "reason": "人工看图确认同一路段连续/重复帧（裂缝、黄色虚线、行道树与远处建筑一致，仅视角微移）；pHash=8 超过自动阈值6未连通，按组长“相似道路场景不跨集合”意见人工合并，合并后整组归入train",
+        "confirmed_by": "成员2复核+组长最终意见",
+        "date": "2026-12-08"
+      },
+      {
+        "candidate": "train/shard_002/India_006369.jpg",
+        "anchor": "train/shard_001/India_000131.jpg",
+        "distance": 8,
+        "country": "India",
+        "assigned_split": "val",
+        "reason": "人工看图确认同一道路连续帧（右侧树列、蓝色广告牌、路灯、远处车辆位置一致，仅车辆/视角变化）；pHash=8 超阈值未自动连通，合并后整组归入train",
+        "confirmed_by": "成员2复核+组长最终意见",
+        "date": "2026-12-08"
+      },
+      {
+        "candidate": "train/shard_003/India_009283.jpg",
+        "anchor": "train/shard_001/India_000131.jpg",
+        "distance": 8,
+        "country": "India",
+        "assigned_split": "val",
+        "reason": "人工看图确认同一道路连续帧（树列、蓝色广告牌、路灯一致）；pHash=8 超阈值未自动连通，合并后整组归入train",
+        "confirmed_by": "成员2复核+组长最终意见",
+        "date": "2026-12-08"
+      },
+      {
+        "candidate": "train/shard_001/India_001593.jpg",
+        "anchor": "train/shard_002/India_007064.jpg",
+        "distance": 8,
+        "country": "India",
+        "assigned_split": "test",
+        "reason": "人工看图确认同一在建工地道路连续帧（蓝色围挡、高层楼群、塔吊、电线杆与路灯一致）；pHash=8 超阈值未自动连通，合并后整组归入train",
+        "confirmed_by": "成员2复核+组长最终意见",
+        "date": "2026-12-08"
+      },
+      {
+        "candidate": "train/shard_000/China_MotorBike_000027.jpg",
+        "anchor": "train/shard_000/China_MotorBike_000743.jpg",
+        "distance": 8,
+        "country": "China_MotorBike",
+        "assigned_split": "test",
+        "reason": "人工看图确认同一斑马线特写（白色条纹与纵向裂缝位置一致，仅轻微平移）；pHash=8 超阈值未自动连通，合并后整组归入train",
+        "confirmed_by": "成员2复核+组长最终意见",
+        "date": "2026-12-08"
+      }
+    ],
+    "optimization": {
+      "applied": true,
+      "cost_before": 14.643815,
+      "cost_after": 3.846026,
+      "moved_groups": 200,
+      "moved_images": 354,
+      "locked_large_groups": 9,
+      "max_moves_per_country": 40,
+      "before_global": {
+        "train": {
+          "images": 21330,
+          "classes": [
+            12251,
+            8079,
+            7824,
+            7932
+          ]
+        },
+        "val": {
+          "images": 3036,
+          "classes": [
+            2100,
+            814,
+            1078,
+            1394
+          ]
+        },
+        "test": {
+          "images": 3027,
+          "classes": [
+            2101,
+            806,
+            1085,
+            1379
+          ]
+        }
+      },
+      "after_global": {
+        "train": {
+          "images": 21284,
+          "classes": [
+            12407,
+            7904,
+            7663,
+            7817
+          ]
+        },
+        "val": {
+          "images": 3059,
+          "classes": [
+            2025,
+            909,
+            1156,
+            1459
+          ]
+        },
+        "test": {
+          "images": 3050,
+          "classes": [
+            2020,
+            886,
+            1168,
+            1429
+          ]
+        }
+      },
+      "per_country": {
+        "China_Drone": {
+          "cost_before": 3.779472,
+          "cost_after": 1.084486,
+          "moves": 40
+        },
+        "China_MotorBike": {
+          "cost_before": 4.059472,
+          "cost_after": 0.274096,
+          "moves": 40
+        },
+        "India": {
+          "cost_before": 2.664522,
+          "cost_after": 0.519342,
+          "moves": 40
+        },
+        "Japan": {
+          "cost_before": 1.505717,
+          "cost_after": 0.913821,
+          "moves": 40
+        },
+        "United_States": {
+          "cost_before": 2.634633,
+          "cost_after": 1.054282,
+          "moves": 40
+        }
+      },
+      "adopted": false,
+      "image_deviation_before": 0.021334,
+      "image_deviation_after": 0.023013,
+      "class_deviation_before": 0.059038,
+      "class_deviation_after": 0.06978,
+      "reject_reason": "局部搜索未同时改善图片比例与类别比例（图片偏差 0.0213->0.0230，类别偏差 0.0590->0.0698），按“不强行追求比例、不拆组”原则保留贪心划分"
+    },
+    "excluded": [
+      {
+        "rel": "train/shard_008/United_States_001623.jpg",
+        "country": "United_States",
+        "seq": 1623,
+        "img_md5": "23703dadedec2953afe73a27266e5639",
+        "n_box": 4,
+        "reason": "MD5完全相同但标签不一致，无法自动判定优劣，暂不纳入正式训练，原始文件保留"
+      },
+      {
+        "rel": "train/shard_008/United_States_003917.jpg",
+        "country": "United_States",
+        "seq": 3917,
+        "img_md5": "23703dadedec2953afe73a27266e5639",
+        "n_box": 4,
+        "reason": "MD5完全相同但标签不一致，无法自动判定优劣，暂不纳入正式训练，原始文件保留"
+      }
+    ]
+  }
+}

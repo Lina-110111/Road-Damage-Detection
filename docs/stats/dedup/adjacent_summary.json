@@ -1,0 +1,73 @@
+{
+  "gap_threshold": 3,
+  "adjacent_candidate_pairs": 27220,
+  "by_gap": {
+    "1": 23587,
+    "2": 3016,
+    "3": 617
+  },
+  "countries": {
+    "China_Drone": {
+      "count": 2401,
+      "min_seq": 0,
+      "max_seq": 2400,
+      "span": 2401,
+      "missing_in_span": 0,
+      "gap_distribution_top": {
+        "1": 2400
+      }
+    },
+    "China_MotorBike": {
+      "count": 1977,
+      "min_seq": 0,
+      "max_seq": 1976,
+      "span": 1977,
+      "missing_in_span": 0,
+      "gap_distribution_top": {
+        "1": 1976
+      }
+    },
+    "India": {
+      "count": 7706,
+      "min_seq": 0,
+      "max_seq": 9891,
+      "span": 9892,
+      "missing_in_span": 2186,
+      "gap_distribution_top": {
+        "1": 6011,
+        "2": 1321,
+        "3": 289,
+        "4": 61,
+        "5": 14,
+        "6": 6,
+        "7": 3
+      }
+    },
+    "Japan": {
+      "count": 10506,
+      "min_seq": 0,
+      "max_seq": 13132,
+      "span": 13133,
+      "missing_in_span": 2627,
+      "gap_distribution_top": {
+        "1": 8396,
+        "2": 1695,
+        "3": 328,
+        "4": 72,
+        "5": 10,
+        "6": 4
+      }
+    },
+    "United_States": {
+      "count": 4805,
+      "min_seq": 0,
+      "max_seq": 4804,
+      "span": 4805,
+      "missing_in_span": 0,
+      "gap_distribution_top": {
+        "1": 4804
+      }
+    }
+  },
+  "note": "序号差<=3仅为候选；需人工确认编号是否对应采集时间序列后再并入并查集。"
+}

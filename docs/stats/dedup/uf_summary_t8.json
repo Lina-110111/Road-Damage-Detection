@@ -1,0 +1,683 @@
+{
+  "phash_threshold": 8,
+  "use_adjacent": false,
+  "adj_gap": null,
+  "total_images": 27395,
+  "total_groups": 24356,
+  "multi_member_groups": 1315,
+  "images_in_multi_groups": 4354,
+  "extra_images_if_one_per_group": 3039,
+  "max_group_size": 148,
+  "size_distribution": {
+    "1": 23041,
+    "2": 884,
+    "3": 194,
+    "4": 87,
+    "5": 34,
+    "6": 34,
+    "7": 21,
+    "8": 21,
+    "9": 6,
+    "10": 6,
+    "11": 3,
+    "12": 1,
+    "13": 5,
+    "14": 3,
+    "15": 2,
+    "16": 1,
+    "18": 1,
+    "19": 2,
+    "21": 1,
+    "22": 1,
+    "23": 1,
+    "30": 1,
+    "33": 1,
+    "60": 1,
+    "78": 1,
+    "87": 1,
+    "97": 1,
+    "148": 1
+  },
+  "groups_cross_old_split": 707,
+  "groups_cross_country": 142,
+  "md5_label_conflict_groups": 1,
+  "largest_groups": [
+    {
+      "size": 148,
+      "countries": [
+        "India",
+        "Japan",
+        "United_States"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_000019.jpg",
+        "test/shard_000/India_000455.jpg",
+        "test/shard_000/India_000483.jpg",
+        "test/shard_000/India_000566.jpg",
+        "test/shard_000/India_000800.jpg",
+        "test/shard_000/India_001067.jpg",
+        "test/shard_000/India_001326.jpg",
+        "test/shard_000/India_001555.jpg"
+      ]
+    },
+    {
+      "size": 97,
+      "countries": [
+        "India",
+        "Japan",
+        "United_States"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_000476.jpg",
+        "test/shard_000/India_002693.jpg",
+        "test/shard_000/India_004635.jpg",
+        "test/shard_000/India_004770.jpg",
+        "test/shard_000/India_005834.jpg",
+        "test/shard_000/India_005876.jpg",
+        "test/shard_000/India_006522.jpg",
+        "test/shard_000/India_007069.jpg"
+      ]
+    },
+    {
+      "size": 87,
+      "countries": [
+        "India",
+        "Japan"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_000323.jpg",
+        "test/shard_000/India_000517.jpg",
+        "test/shard_000/India_001247.jpg",
+        "test/shard_000/India_001287.jpg",
+        "test/shard_000/India_001550.jpg",
+        "test/shard_000/India_002366.jpg",
+        "test/shard_000/India_003696.jpg",
+        "test/shard_000/India_008249.jpg"
+      ]
+    },
+    {
+      "size": 78,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000036.jpg",
+        "test/shard_000/China_MotorBike_000160.jpg",
+        "test/shard_000/China_MotorBike_000627.jpg",
+        "test/shard_000/China_MotorBike_000775.jpg",
+        "test/shard_000/China_MotorBike_000956.jpg",
+        "test/shard_000/China_MotorBike_001127.jpg",
+        "test/shard_000/China_MotorBike_001169.jpg",
+        "test/shard_000/China_MotorBike_001527.jpg"
+      ]
+    },
+    {
+      "size": 60,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000433.jpg",
+        "test/shard_000/China_MotorBike_000477.jpg",
+        "test/shard_000/China_MotorBike_000528.jpg",
+        "test/shard_000/China_MotorBike_000649.jpg",
+        "test/shard_000/China_MotorBike_000955.jpg",
+        "test/shard_000/China_MotorBike_000987.jpg",
+        "test/shard_000/China_MotorBike_001177.jpg",
+        "test/shard_000/China_MotorBike_001188.jpg"
+      ]
+    },
+    {
+      "size": 33,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000317.jpg",
+        "test/shard_000/China_MotorBike_000541.jpg",
+        "test/shard_000/China_MotorBike_000778.jpg",
+        "test/shard_000/China_MotorBike_001062.jpg",
+        "test/shard_000/China_MotorBike_001344.jpg",
+        "test/shard_000/China_MotorBike_001356.jpg",
+        "test/shard_000/China_MotorBike_001380.jpg",
+        "test/shard_000/China_MotorBike_001813.jpg"
+      ]
+    },
+    {
+      "size": 30,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_006763.jpg",
+        "test/shard_000/India_008686.jpg",
+        "test/shard_000/India_008718.jpg",
+        "train/shard_001/India_000041.jpg",
+        "train/shard_001/India_000140.jpg",
+        "train/shard_001/India_000321.jpg",
+        "train/shard_001/India_000677.jpg",
+        "train/shard_001/India_000941.jpg"
+      ]
+    },
+    {
+      "size": 23,
+      "countries": [
+        "Japan"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/Japan_001921.jpg",
+        "test/shard_001/Japan_009918.jpg",
+        "test/shard_001/Japan_012882.jpg",
+        "train/shard_003/Japan_000540.jpg",
+        "train/shard_003/Japan_002003.jpg",
+        "train/shard_003/Japan_002440.jpg",
+        "train/shard_004/Japan_004063.jpg",
+        "train/shard_004/Japan_004444.jpg"
+      ]
+    },
+    {
+      "size": 22,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000075.jpg",
+        "test/shard_000/China_MotorBike_000404.jpg",
+        "train/shard_000/China_MotorBike_000068.jpg",
+        "train/shard_000/China_MotorBike_000111.jpg",
+        "train/shard_000/China_MotorBike_000271.jpg",
+        "train/shard_000/China_MotorBike_000547.jpg",
+        "train/shard_000/China_MotorBike_000588.jpg",
+        "train/shard_000/China_MotorBike_000597.jpg"
+      ]
+    },
+    {
+      "size": 21,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "sample": [
+        "test/shard_000/India_002507.jpg",
+        "test/shard_000/India_002552.jpg",
+        "test/shard_000/India_006038.jpg",
+        "test/shard_000/India_007871.jpg",
+        "test/shard_000/India_007892.jpg",
+        "train/shard_001/India_000135.jpg",
+        "train/shard_001/India_000258.jpg",
+        "train/shard_001/India_000639.jpg"
+      ]
+    },
+    {
+      "size": 19,
+      "countries": [
+        "China_Drone",
+        "China_MotorBike",
+        "Japan"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000356.jpg",
+        "train/shard_000/China_Drone_001026.jpg",
+        "train/shard_000/China_MotorBike_000053.jpg",
+        "train/shard_000/China_MotorBike_000151.jpg",
+        "train/shard_000/China_MotorBike_000262.jpg",
+        "train/shard_000/China_MotorBike_000385.jpg",
+        "train/shard_000/China_MotorBike_000604.jpg",
+        "train/shard_000/China_MotorBike_000878.jpg"
+      ]
+    },
+    {
+      "size": 19,
+      "countries": [
+        "India",
+        "Japan"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/Japan_000571.jpg",
+        "test/shard_000/Japan_005389.jpg",
+        "train/shard_002/India_005501.jpg",
+        "train/shard_003/India_007687.jpg",
+        "train/shard_003/Japan_000496.jpg",
+        "train/shard_003/Japan_000739.jpg",
+        "train/shard_003/Japan_001634.jpg",
+        "train/shard_004/Japan_003235.jpg"
+      ]
+    },
+    {
+      "size": 18,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_002558.jpg",
+        "test/shard_000/India_003842.jpg",
+        "test/shard_000/India_005728.jpg",
+        "test/shard_000/India_007884.jpg",
+        "train/shard_001/India_000157.jpg",
+        "train/shard_002/India_003320.jpg",
+        "train/shard_002/India_003414.jpg",
+        "train/shard_002/India_003444.jpg"
+      ]
+    },
+    {
+      "size": 16,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_000339.jpg",
+        "test/shard_000/India_004769.jpg",
+        "test/shard_000/India_007535.jpg",
+        "test/shard_000/India_008607.jpg",
+        "train/shard_001/India_000175.jpg",
+        "train/shard_001/India_000819.jpg",
+        "train/shard_002/India_002317.jpg",
+        "train/shard_002/India_003558.jpg"
+      ]
+    },
+    {
+      "size": 15,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000703.jpg",
+        "test/shard_000/China_MotorBike_001805.jpg",
+        "train/shard_000/China_MotorBike_000217.jpg",
+        "train/shard_000/China_MotorBike_000220.jpg",
+        "train/shard_000/China_MotorBike_000312.jpg",
+        "train/shard_000/China_MotorBike_000319.jpg",
+        "train/shard_000/China_MotorBike_000545.jpg",
+        "train/shard_000/China_MotorBike_000584.jpg"
+      ]
+    },
+    {
+      "size": 15,
+      "countries": [
+        "India",
+        "Japan"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_000326.jpg",
+        "test/shard_000/Japan_000205.jpg",
+        "test/shard_000/Japan_002718.jpg",
+        "train/shard_002/India_004726.jpg",
+        "train/shard_003/Japan_002224.jpg",
+        "train/shard_004/Japan_002897.jpg",
+        "train/shard_004/Japan_003368.jpg",
+        "train/shard_004/Japan_005340.jpg"
+      ]
+    },
+    {
+      "size": 14,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_001727.jpg",
+        "train/shard_000/China_MotorBike_000608.jpg",
+        "train/shard_000/China_MotorBike_000679.jpg",
+        "train/shard_000/China_MotorBike_001224.jpg",
+        "train/shard_000/China_MotorBike_001270.jpg",
+        "train/shard_000/China_MotorBike_001430.jpg",
+        "train/shard_000/China_MotorBike_001490.jpg",
+        "train/shard_000/China_MotorBike_001664.jpg"
+      ]
+    },
+    {
+      "size": 14,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_001929.jpg",
+        "train/shard_000/China_MotorBike_000260.jpg",
+        "train/shard_000/China_MotorBike_000299.jpg",
+        "train/shard_000/China_MotorBike_000337.jpg",
+        "train/shard_000/China_MotorBike_000430.jpg",
+        "train/shard_000/China_MotorBike_000782.jpg",
+        "train/shard_000/China_MotorBike_001155.jpg",
+        "train/shard_000/China_MotorBike_001196.jpg"
+      ]
+    },
+    {
+      "size": 14,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_001623.jpg",
+        "test/shard_000/India_004116.jpg",
+        "test/shard_000/India_005242.jpg",
+        "test/shard_000/India_009155.jpg",
+        "train/shard_001/India_000812.jpg",
+        "train/shard_001/India_000969.jpg",
+        "train/shard_001/India_001537.jpg",
+        "train/shard_002/India_006182.jpg"
+      ]
+    },
+    {
+      "size": 13,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000048.jpg",
+        "train/shard_000/China_MotorBike_000212.jpg",
+        "train/shard_000/China_MotorBike_000310.jpg",
+        "train/shard_000/China_MotorBike_000414.jpg",
+        "train/shard_000/China_MotorBike_000435.jpg",
+        "train/shard_000/China_MotorBike_000740.jpg",
+        "train/shard_000/China_MotorBike_000849.jpg",
+        "train/shard_000/China_MotorBike_001049.jpg"
+      ]
+    },
+    {
+      "size": 13,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_001321.jpg",
+        "test/shard_000/India_004199.jpg",
+        "test/shard_000/India_007141.jpg",
+        "train/shard_002/India_003247.jpg",
+        "train/shard_002/India_003310.jpg",
+        "train/shard_002/India_003560.jpg",
+        "train/shard_002/India_004297.jpg",
+        "train/shard_002/India_004637.jpg"
+      ]
+    },
+    {
+      "size": 13,
+      "countries": [
+        "India"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_008226.jpg",
+        "test/shard_000/India_008878.jpg",
+        "train/shard_001/India_001213.jpg",
+        "train/shard_002/India_003832.jpg",
+        "train/shard_002/India_003946.jpg",
+        "train/shard_002/India_005141.jpg",
+        "train/shard_002/India_005410.jpg",
+        "train/shard_002/India_005968.jpg"
+      ]
+    },
+    {
+      "size": 13,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "train/shard_000/China_MotorBike_000027.jpg",
+        "train/shard_000/China_MotorBike_000211.jpg",
+        "train/shard_000/China_MotorBike_000638.jpg",
+        "train/shard_000/China_MotorBike_000729.jpg",
+        "train/shard_000/China_MotorBike_000743.jpg",
+        "train/shard_000/China_MotorBike_001080.jpg",
+        "train/shard_000/China_MotorBike_001320.jpg",
+        "train/shard_000/China_MotorBike_001502.jpg"
+      ]
+    },
+    {
+      "size": 13,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "train/shard_000/China_MotorBike_000078.jpg",
+        "train/shard_000/China_MotorBike_000127.jpg",
+        "train/shard_000/China_MotorBike_000210.jpg",
+        "train/shard_000/China_MotorBike_000582.jpg",
+        "train/shard_000/China_MotorBike_001016.jpg",
+        "train/shard_000/China_MotorBike_001067.jpg",
+        "train/shard_000/China_MotorBike_001152.jpg",
+        "train/shard_000/China_MotorBike_001607.jpg"
+      ]
+    },
+    {
+      "size": 12,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000429.jpg",
+        "train/shard_000/China_MotorBike_000480.jpg",
+        "train/shard_000/China_MotorBike_000570.jpg",
+        "train/shard_000/China_MotorBike_000738.jpg",
+        "train/shard_000/China_MotorBike_000806.jpg",
+        "train/shard_000/China_MotorBike_000846.jpg",
+        "train/shard_000/China_MotorBike_000947.jpg",
+        "train/shard_000/China_MotorBike_001560.jpg"
+      ]
+    },
+    {
+      "size": 11,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000888.jpg",
+        "test/shard_000/China_MotorBike_001619.jpg",
+        "train/shard_000/China_MotorBike_000087.jpg",
+        "train/shard_000/China_MotorBike_000186.jpg",
+        "train/shard_000/China_MotorBike_001076.jpg",
+        "train/shard_000/China_MotorBike_001195.jpg",
+        "train/shard_000/China_MotorBike_001290.jpg",
+        "train/shard_000/China_MotorBike_001711.jpg"
+      ]
+    },
+    {
+      "size": 11,
+      "countries": [
+        "India",
+        "Japan"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/India_005481.jpg",
+        "test/shard_000/India_006961.jpg",
+        "test/shard_000/Japan_001862.jpg",
+        "test/shard_001/Japan_012974.jpg",
+        "train/shard_001/India_000010.jpg",
+        "train/shard_002/India_005838.jpg",
+        "train/shard_002/India_006262.jpg",
+        "train/shard_003/India_009136.jpg"
+      ]
+    },
+    {
+      "size": 11,
+      "countries": [
+        "Japan"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/Japan_005910.jpg",
+        "train/shard_003/Japan_000405.jpg",
+        "train/shard_003/Japan_001399.jpg",
+        "train/shard_004/Japan_004585.jpg",
+        "train/shard_005/Japan_008703.jpg",
+        "train/shard_005/Japan_010133.jpg",
+        "train/shard_005/Japan_010426.jpg",
+        "train/shard_005/Japan_010489.jpg"
+      ]
+    },
+    {
+      "size": 10,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000325.jpg",
+        "test/shard_000/China_MotorBike_001109.jpg",
+        "train/shard_000/China_MotorBike_000416.jpg",
+        "train/shard_000/China_MotorBike_000953.jpg",
+        "train/shard_000/China_MotorBike_001023.jpg",
+        "train/shard_000/China_MotorBike_001085.jpg",
+        "train/shard_000/China_MotorBike_001285.jpg",
+        "train/shard_000/China_MotorBike_001902.jpg"
+      ]
+    },
+    {
+      "size": 10,
+      "countries": [
+        "China_MotorBike"
+      ],
+      "splits": [
+        "test",
+        "train",
+        "valid"
+      ],
+      "sample": [
+        "test/shard_000/China_MotorBike_000754.jpg",
+        "test/shard_000/China_MotorBike_000809.jpg",
+        "test/shard_000/China_MotorBike_001214.jpg",
+        "test/shard_000/China_MotorBike_001425.jpg",
+        "test/shard_000/China_MotorBike_001517.jpg",
+        "train/shard_000/China_MotorBike_000520.jpg",
+        "train/shard_000/China_MotorBike_001111.jpg",
+        "train/shard_000/China_MotorBike_001280.jpg"
+      ]
+    }
+  ]
+}
